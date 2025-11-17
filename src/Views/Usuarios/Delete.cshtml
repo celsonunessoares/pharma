@@ -1,0 +1,115 @@
+﻿@model Pharma.Models.Usuario
+
+@{
+    ViewData["Title"] = "Excluir Usuário";
+}
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <!-- Cabeçalho -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="h3 text-danger">Excluir Usuário</h1>
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    Voltar para Lista
+                </a>
+            </div>
+
+            <!-- Alert de Confirmação -->
+            <div class="alert alert-warning" role="alert">
+                <h5 class="alert-heading">Atenção!</h5>
+                <p class="mb-0">Esta ação não pode ser desfeita. O usuário será permanentemente excluído do sistema.</p>
+            </div>
+
+            <!-- Card de Informações -->
+            <div class="card border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="card-title mb-0">Informações do Usuário</h5>
+                </div>
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <!-- Nome de Usuário -->
+                        <dt class="col-sm-3">Usuário:</dt>
+                        <dd class="col-sm-9 fw-bold">
+                            @Html.DisplayFor(model => model.AcessoUsuario)
+                        </dd>
+
+                        <!-- Cargo -->
+                        <dt class="col-sm-3">Cargo:</dt>
+                        <dd class="col-sm-9">
+                            <span class="badge bg-primary">@Html.DisplayFor(model => model.Cargo)</span>
+                        </dd>
+
+                        <!-- ID do Usuário -->
+                        <dt class="col-sm-3">ID:</dt>
+                        <dd class="col-sm-9">
+                            <span class="badge bg-secondary">#@Model.Id</span>
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+
+            <!-- Verificação de Dependências -->
+            @if (ViewBag.TemRegistros != null && (bool)ViewBag.TemRegistros)
+            {
+                <div class="alert alert-danger mt-3" role="alert">
+                    <h6 class="alert-heading">Não é possível excluir!</h6>
+                    <p class="mb-0">Este usuário possui registros vinculados no sistema. Transfira os registros para outro usuário antes de excluir.</p>
+                </div>
+            }
+
+            <!-- Formulário de Exclusão -->
+            <div class="card mt-4">
+                <div class="card-body">
+                    <form asp-action="Delete" id="deleteForm">
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-muted mb-0">Confirmar exclusão?</h6>
+                                <small class="text-muted">Esta ação é irreversível</small>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <a asp-action="Index" class="btn btn-outline-secondary">
+                                    Cancelar
+                                </a>
+                                <button type="submit" class="btn btn-danger" 
+                                        @if (ViewBag.TemRegistros != null && (bool)ViewBag.TemRegistros) { <text>disabled</text> }>
+                                    Excluir Usuário
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Aviso Importante -->
+            <div class="alert alert-info mt-3">
+                <h6 class="alert-heading">Importante</h6>
+                <p class="mb-0">
+                    Após a exclusão, todos os dados relacionados a este usuário serão removidos permanentemente do sistema.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Confirmação adicional antes de excluir
+            $('#deleteForm').on('submit', function (e) {
+                e.preventDefault();
+
+                if (confirm('Tem certeza que deseja excluir o usuário "@Model.AcessoUsuario"? Esta ação não pode ser desfeita!')) {
+                    // Mostrar loading
+                    $('button[type="submit"]').prop('disabled', true)
+                        .text('Excluindo...');
+
+                    // Submit do formulário
+                    this.submit();
+                }
+            });
+        });
+    </script>
+}

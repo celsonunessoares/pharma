@@ -1,0 +1,257 @@
+@model IEnumerable<Pharma.Models.Fornecedor>
+
+@{
+    ViewData["Title"] = "Gerenciar Fornecedores";
+}
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-md-12">
+            <!-- Cabeçalho -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="h3 text-dark">Fornecedores Cadastrados</h1>
+                    <p class="text-muted mb-0">Gerencie os fornecedores da farmácia</p>
+                </div>
+                <a asp-action="Create" class="btn btn-primary">
+                    Cadastrar Fornecedor
+                </a>
+            </div>
+
+            <!-- Card da Tabela -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <h5 class="card-title mb-0">Lista de Fornecedores</h5>
+                        </div>
+                        <div class="col-md-6 text-end">
+                            <span class="badge bg-primary">
+                                @Model.Count() Fornecedor(es)
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body p-0">
+                    @if (!Model.Any())
+                    {
+                        <!-- Estado Vazio -->
+                        <div class="text-center py-5">
+                            <h5 class="text-muted">Nenhum fornecedor cadastrado</h5>
+                            <p class="text-muted mb-4">Comece cadastrando o primeiro fornecedor</p>
+                            <a asp-action="Create" class="btn btn-primary">
+                                Cadastrar Primeiro Fornecedor
+                            </a>
+                        </div>
+                    }
+                    else
+                    {
+                        <!-- Tabela Simplificada -->
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th width="5%">
+                                            ID
+                                        </th>
+                                        <th width="20%">
+                                            Razão Social
+                                        </th>
+                                        <th width="15%">
+                                            CNPJ
+                                        </th>
+                                        <th width="20%">
+                                            E-mail
+                                        </th>
+                                        <th width="15%">
+                                            Contato
+                                        </th>
+                                        <th width="15%">
+                                            Cidade/UF
+                                        </th>
+                                        <th width="10%">
+                                            Usuário
+                                        </th>
+                                        <th width="10%" class="text-center">
+                                            Ações
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <span class="badge bg-secondary">#@item.Id</span>
+                                            </td>
+                                            <td>
+                                                <strong>@Html.DisplayFor(modelItem => item.RazaoSocial)</strong>
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.Cnpj)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.Email)
+                                            </td>
+                                            <td>
+                                                @if (item.TelefoneDDD > 0 && item.TelefoneNumero > 0)
+                                                {
+                                                    <small>
+                                                        (@item.TelefoneDDD) @item.TelefoneNumero
+                                                    </small>
+                                                }
+                                                else
+                                                {
+                                                    <small class="text-muted">Sem contato</small>
+                                                }
+                                            </td>
+                                            <td>
+                                                <small>
+                                                    @item.Cidade/@item.Estado
+                                                </small>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-primary">
+                                                    @item.Usuario?.AcessoUsuario
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <div class="btn-group btn-group-sm" role="group">
+                                                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-info"
+                                                        title="Ver detalhes">
+                                                        Detalhes
+                                                    </a>
+                                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-warning"
+                                                        title="Editar fornecedor">
+                                                        Editar
+                                                    </a>
+                                                    <a asp-action="Delete" asp-route-id="@item.Id"
+                                                        class="btn btn-outline-danger" title="Excluir fornecedor">
+                                                        Excluir
+                                                    </a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+
+                <!-- Footer com Estatísticas -->
+                @if (Model.Any())
+                {
+                    <div class="card-footer bg-light">
+                        <div class="row text-center">
+                            <div class="col-md-3">
+                                <small class="text-muted">
+                                    Total: <strong>@Model.Count()</strong>
+                                </small>
+                            </div>
+                            <div class="col-md-3">
+                                <small class="text-muted">
+                                    Com contato: <strong>@Model.Count(f => f.TelefoneDDD > 0 && f.TelefoneNumero >
+                                                                            0)</strong>
+                            </small>
+                        </div>
+                        <div class="col-md-3">
+                            <small class="text-muted">
+                                Sem contato: <strong>@Model.Count(f => f.TelefoneDDD == 0 || f.TelefoneNumero ==
+                                                                        0)</strong>
+                            </small>
+                        </div>
+                        <div class="col-md-3">
+                            <small class="text-muted">
+                                Atualizado: @DateTime.Now.ToString("HH:mm")
+                            </small>
+                        </div>
+                    </div>
+                </div>
+                                }
+            </div>
+
+            <!-- Quick Actions -->
+            @if (Model.Any())
+            {
+                <div class="row mt-4">
+                    <div class="col-md-4 mb-3">
+                        <div class="card bg-primary text-white">
+                            <div class="card-body text-center p-4">
+                                <h5 class="card-title">Novo Fornecedor</h5>
+                                <p class="card-text small">Cadastre um novo fornecedor no sistema</p>
+                                <a asp-action="Create" class="btn btn-light btn-sm">
+                                    Cadastrar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card bg-success text-white">
+                            <div class="card-body text-center p-4">
+                                <h5 class="card-title">Exportar</h5>
+                                <p class="card-text small">Exporte a lista para Excel ou PDF</p>
+                                <button class="btn btn-light btn-sm" onclick="exportarFornecedores()">
+                                    Exportar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card bg-info text-white">
+                            <div class="card-body text-center p-4">
+                                <h5 class="card-title">Relatórios</h5>
+                                <p class="card-text small">Relatórios de fornecedores</p>
+                                <button class="btn btn-light btn-sm" onclick="verRelatorios()">
+                                    Ver Relatórios
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Função de exportação
+            window.exportarFornecedores = function () {
+                // Simular exportação
+                const timer = 1500;
+
+                // Feedback visual
+                const btn = event.target;
+                const originalText = btn.innerHTML;
+                btn.innerHTML = 'Exportando...';
+                btn.disabled = true;
+
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+
+                    // Simular download
+                    alert('Exportação concluída! A lista de fornecedores foi preparada para download.');
+                }, timer);
+            };
+
+            // Função de relatórios
+            window.verRelatorios = function () {
+                alert('Módulo de relatórios será implementado em breve!');
+            };
+
+            // Efeito hover nas linhas
+            $('tbody tr').hover(
+                function () {
+                    $(this).addClass('table-active');
+                },
+                function () {
+                    $(this).removeClass('table-active');
+                }
+            );
+        });
+    </script>
+}

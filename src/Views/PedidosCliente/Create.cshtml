@@ -1,0 +1,191 @@
+@model Pharma.Models.PedidoCliente
+
+@{
+    ViewData["Title"] = "Cadastrar Venda";
+}
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <!-- Cabeçalho -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="h3 text-primary">Cadastrar Venda</h1>
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    Voltar para Lista
+                </a>
+            </div>
+
+            <!-- Card do Formulário -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="card-title mb-0">Informações da Venda</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                        <div class="row">
+                            <!-- Informações da Venda -->
+                            <div class="col-md-6">
+                                <h6 class="text-primary mb-3 border-bottom pb-2">Informações da Venda</h6>
+                                
+                                <div class="form-group mb-3">
+                                    <label asp-for="DataPedido" class="form-label fw-semibold">Data da Venda</label>
+                                    <input asp-for="DataPedido" class="form-control" type="datetime-local" 
+                                           value="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" />
+                                    <span asp-validation-for="DataPedido" class="text-danger small"></span>
+                                    <div class="form-text">Data e hora em que a venda foi realizada</div>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <label asp-for="NotaFiscal" class="form-label fw-semibold">Nº Nota Fiscal</label>
+                                    <input asp-for="NotaFiscal" class="form-control" placeholder="Digite o número da nota fiscal" />
+                                    <span asp-validation-for="NotaFiscal" class="text-danger small"></span>
+                                    <div class="form-text">Número da nota fiscal da venda</div>
+                                </div>
+                            </div>
+
+                            <!-- Cliente e Valor -->
+                            <div class="col-md-6">
+                                <h6 class="text-primary mb-3 border-bottom pb-2">Cliente e Valor</h6>
+                                
+                                <div class="form-group mb-3">
+                                    <label asp-for="ClienteId" class="form-label fw-semibold">Cliente</label>
+                                    <select asp-for="ClienteId" class="form-select" asp-items="ViewBag.ClienteId">
+                                        <option value="">Selecione um cliente</option>
+                                    </select>
+                                    <span asp-validation-for="ClienteId" class="text-danger small"></span>
+                                    <div class="form-text">Cliente que realizou a compra</div>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <label asp-for="TotalPedido" class="form-label fw-semibold">Valor Total (R$)</label>
+                                    <input asp-for="TotalPedido" class="form-control" placeholder="0,00" 
+                                           type="number" step="0.01" min="0" id="totalInput" />
+                                    <span asp-validation-for="TotalPedido" class="text-danger small"></span>
+                                    <div class="form-text">Valor total da venda</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Seção de Itens da Venda (Sugestão para implementação futura) -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <h6 class="text-primary mb-3 border-bottom pb-2">Itens da Venda</h6>
+                                <div class="alert alert-info">
+                                    <small>
+                                        <strong>Dica:</strong> Para um controle mais completo, considere implementar 
+                                        um sistema de itens de venda com produtos, quantidades e valores unitários.
+                                    </small>
+                                </div>
+                                
+                                <!-- Placeholder para futura implementação de itens -->
+                                <div class="border rounded p-3 bg-light">
+                                    <div class="text-center text-muted">
+                                        <small>
+                                            <i class="fas fa-shopping-cart me-1"></i>
+                                            Área para adicionar produtos à venda
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Informações de Calculo Automático (Sugestão) -->
+                        <div class="alert alert-light mt-3">
+                            <small>
+                                <strong>Sugestão:</strong> Em uma implementação futura, o valor total pode ser 
+                                calculado automaticamente a partir dos itens adicionados à venda.
+                            </small>
+                        </div>
+
+                        <!-- Botões de Ação -->
+                        <div class="d-flex justify-content-between align-items-center border-top pt-4 mt-4">
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                Cancelar
+                            </a>
+                            <div class="d-flex gap-2">
+                                <button type="reset" class="btn btn-outline-warning">
+                                    Limpar
+                                </button>
+                                <button type="submit" class="btn btn-primary">
+                                    Cadastrar Venda
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        $(document).ready(function() {
+            // Formatação do valor monetário
+            $('#totalInput').on('input', function() {
+                let value = $(this).val();
+                // Remover caracteres não numéricos, exceto ponto decimal
+                value = value.replace(/[^\d.]/g, '');
+                
+                // Garantir que há apenas um ponto decimal
+                const parts = value.split('.');
+                if (parts.length > 2) {
+                    value = parts[0] + '.' + parts.slice(1).join('');
+                }
+                
+                $(this).val(value);
+            });
+
+            // Validação de data futura
+            $('#DataPedido').on('change', function() {
+                const dataPedido = new Date($(this).val());
+                const agora = new Date();
+                
+                if (dataPedido > agora) {
+                    alert('A data da venda não pode ser futura.');
+                    $(this).val('@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")');
+                }
+            });
+
+            // Foco no primeiro campo
+            $('#DataPedido').focus();
+
+            // Detectar alterações no formulário
+            let formOriginal = $('form').serialize();
+            
+            $('form').on('submit', function(e) {
+                let formAtual = $(this).serialize();
+                
+                if (formOriginal === formAtual) {
+                    e.preventDefault();
+                    alert('Nenhuma alteração foi feita nos dados.');
+                    return;
+                }
+
+                // Validação adicional do cliente
+                const clienteId = $('#ClienteId').val();
+                if (!clienteId) {
+                    e.preventDefault();
+                    alert('Por favor, selecione um cliente.');
+                    $('#ClienteId').focus();
+                    return;
+                }
+
+                // Loading state
+                $('button[type="submit"]').prop('disabled', true)
+                    .html('Cadastrando...');
+            });
+
+            // Confirmação para limpar
+            $('button[type="reset"]').on('click', function() {
+                return confirm('Tem certeza que deseja limpar todos os campos?');
+            });
+        });
+    </script>
+}

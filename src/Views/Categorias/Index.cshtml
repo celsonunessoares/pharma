@@ -1,0 +1,157 @@
+@model IEnumerable<Pharma.Models.Categoria>
+
+@{
+    ViewData["Title"] = "Categorias";
+}
+
+<div class="container-fluid">
+    <!-- Cabeçalho -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="text-primary">
+                <i class="bi bi-tags me-2"></i>Categorias
+            </h1>
+            <p class="text-muted mb-0">Gerencie as categorias de produtos</p>
+        </div>
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-circle me-2"></i>Cadastrar Categoria
+        </a>
+    </div>
+
+    <!-- Card da Tabela -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-light">
+            <h5 class="card-title mb-0">
+                <i class="bi bi-list-ul me-2"></i>Lista de Categorias
+            </h5>
+        </div>
+        <div class="card-body">
+            @if (!Model.Any())
+            {
+                <div class="text-center py-5">
+                    <i class="bi bi-tags display-1 text-muted"></i>
+                    <h4 class="text-muted mt-3">Nenhuma categoria cadastrada</h4>
+                    <p class="text-muted">Comece cadastrando uma nova categoria.</p>
+                    <a asp-action="Create" class="btn btn-primary mt-2">
+                        <i class="bi bi-plus-circle me-2"></i>Cadastrar Primeira Categoria
+                    </a>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>
+                                    <i class="bi bi-tag me-1"></i>
+                                    @Html.DisplayNameFor(model => model.Nome)
+                                </th>
+                                <th>
+                                    <i class="bi bi-person me-1"></i>
+                                    Usuário Responsável
+                                </th>
+                                <th class="text-center">
+                                    <i class="bi bi-gear me-1"></i>
+                                    Ações
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-shrink-0">
+                                                <i class="bi bi-folder fs-4 text-primary me-3"></i>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <strong class="d-block">@item.Nome</strong>
+                                                <small class="text-muted">ID: @item.Id</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        @if (item.Usuarios != null)
+                                        {
+                                            <div class="d-flex align-items-center">
+                                                <i class="bi bi-person-circle me-2 text-info"></i>
+                                                <span class="fw-semibold">@item.Usuarios.AcessoUsuario</span>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">
+                                                <i class="bi bi-person-x me-1"></i>Não atribuído
+                                            </span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <div class="d-flex gap-2 justify-content-center">
+                                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-info btn-sm" title="Detalhes">
+                                                <i class="bi bi-eye me-1"></i>Detalhes
+                                            </a>
+                                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm" title="Editar">
+                                                <i class="bi bi-pencil me-1"></i>Editar
+                                            </a>
+                                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger btn-sm" title="Excluir">
+                                                <i class="bi bi-trash me-1"></i>Excluir
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Rodapé com estatísticas -->
+    @if (Model.Any())
+    {
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="card bg-primary text-white">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h4 class="card-title">@Model.Count()</h4>
+                                <p class="card-text mb-0">Total de Categorias</p>
+                            </div>
+                            <i class="bi bi-tags display-6"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-success text-white">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h4 class="card-title">@Model.Count(c => c.Usuarios != null)</h4>
+                                <p class="card-text mb-0">Com Responsável</p>
+                            </div>
+                            <i class="bi bi-person-check display-6"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-warning text-white">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h4 class="card-title">@Model.Count(c => c.Usuarios == null)</h4>
+                                <p class="card-text mb-0">Sem Responsável</p>
+                            </div>
+                            <i class="bi bi-person-x display-6"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

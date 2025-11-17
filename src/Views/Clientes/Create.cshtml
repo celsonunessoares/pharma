@@ -1,0 +1,261 @@
+@using Pharma.Models
+@model Pharma.Models.Cliente
+
+@{
+    ViewData["Title"] = "Cadastrar Cliente";
+}
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <!-- Cabeçalho -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="h3 text-primary">Cadastrar Cliente</h1>
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    Voltar para Lista
+                </a>
+            </div>
+
+            <!-- Card do Formulário -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="card-title mb-0">Informações do Cliente</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                        <div class="row">
+                            <!-- Dados Pessoais -->
+                            <div class="col-md-6">
+                                <h6 class="text-primary mb-3 border-bottom pb-2">Dados Pessoais</h6>
+                                
+                                <div class="form-group mb-3">
+                                    <label asp-for="Cpf" class="form-label fw-semibold">CPF</label>
+                                    <input asp-for="Cpf" class="form-control" placeholder="000.000.000-00" />
+                                    <span asp-validation-for="Cpf" class="text-danger small"></span>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <label asp-for="Email" class="form-label fw-semibold">E-mail</label>
+                                    <input asp-for="Email" class="form-control" placeholder="cliente@exemplo.com" />
+                                    <span asp-validation-for="Email" class="text-danger small"></span>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <label asp-for="Genero" class="form-label fw-semibold">Gênero</label>
+                                    <select asp-for="Genero" class="form-select" asp-items="Html.GetEnumSelectList<Genero>()">
+                                        <option value="">Selecione o gênero</option>
+                                    </select>
+                                    <span asp-validation-for="Genero" class="text-danger small"></span>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <label asp-for="DataNascimento" class="form-label fw-semibold">Data de Nascimento</label>
+                                    <input asp-for="DataNascimento" class="form-control" type="date" />
+                                    <span asp-validation-for="DataNascimento" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <!-- Contato -->
+                            <div class="col-md-6">
+                                <h6 class="text-primary mb-3 border-bottom pb-2">Contato</h6>
+                                
+                                <div class="row mb-3">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label asp-for="TelefoneDDD" class="form-label fw-semibold">DDD</label>
+                                            <input asp-for="TelefoneDDD" class="form-control" placeholder="11" />
+                                            <span asp-validation-for="TelefoneDDD" class="text-danger small"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <div class="form-group">
+                                            <label asp-for="TelefoneNumero" class="form-label fw-semibold">Telefone</label>
+                                            <input asp-for="TelefoneNumero" class="form-control" placeholder="9999-9999" />
+                                            <span asp-validation-for="TelefoneNumero" class="text-danger small"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label asp-for="CelularDDD" class="form-label fw-semibold">DDD</label>
+                                            <input asp-for="CelularDDD" class="form-control" placeholder="11" />
+                                            <span asp-validation-for="CelularDDD" class="text-danger small"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <div class="form-group">
+                                            <label asp-for="CelularNumero" class="form-label fw-semibold">Celular</label>
+                                            <input asp-for="CelularNumero" class="form-control" placeholder="99999-9999" />
+                                            <span asp-validation-for="CelularNumero" class="text-danger small"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Endereço -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <h6 class="text-primary mb-3 border-bottom pb-2">Endereço</h6>
+                            </div>
+                            
+                            <div class="col-md-3 mb-3">
+                                <div class="form-group">
+                                    <label asp-for="Cep" class="form-label fw-semibold">CEP</label>
+                                    <input asp-for="Cep" class="form-control" placeholder="00000-000" />
+                                    <span asp-validation-for="Cep" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group">
+                                    <label asp-for="Logadouro" class="form-label fw-semibold">Logradouro</label>
+                                    <input asp-for="Logadouro" class="form-control" placeholder="Rua, Avenida, etc." />
+                                    <span asp-validation-for="Logadouro" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3 mb-3">
+                                <div class="form-group">
+                                    <label asp-for="Numero" class="form-label fw-semibold">Número</label>
+                                    <input asp-for="Numero" class="form-control" placeholder="123" />
+                                    <span asp-validation-for="Numero" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group">
+                                    <label asp-for="Complemento" class="form-label fw-semibold">Complemento</label>
+                                    <input asp-for="Complemento" class="form-control" placeholder="Apto, Bloco, etc." />
+                                    <span asp-validation-for="Complemento" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group">
+                                    <label asp-for="Bairro" class="form-label fw-semibold">Bairro</label>
+                                    <input asp-for="Bairro" class="form-control" placeholder="Centro, Jardim, etc." />
+                                    <span asp-validation-for="Bairro" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group">
+                                    <label asp-for="Cidade" class="form-label fw-semibold">Cidade</label>
+                                    <input asp-for="Cidade" class="form-control" placeholder="São Paulo" />
+                                    <span asp-validation-for="Cidade" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group">
+                                    <label asp-for="Estado" class="form-label fw-semibold">Estado</label>
+                                    <input asp-for="Estado" class="form-control" placeholder="SP" maxlength="2" />
+                                    <span asp-validation-for="Estado" class="text-danger small"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Usuário Responsável -->
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="UsuarioId" class="form-label fw-semibold">Usuário Responsável</label>
+                                    <select asp-for="UsuarioId" class="form-select" asp-items="ViewBag.UsuarioId">
+                                        <option value="">Selecione o usuário</option>
+                                    </select>
+                                    <span asp-validation-for="UsuarioId" class="text-danger small"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Botões de Ação -->
+                        <div class="d-flex justify-content-between align-items-center border-top pt-4 mt-4">
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                Cancelar
+                            </a>
+                            <div class="d-flex gap-2">
+                                <button type="reset" class="btn btn-outline-warning">
+                                    Limpar
+                                </button>
+                                <button type="submit" class="btn btn-primary">
+                                    Cadastrar Cliente
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        $(document).ready(function() {
+            // Formatação do CPF
+            $('#Cpf').on('input', function() {
+                let cpf = $(this).val().replace(/\D/g, '');
+                if (cpf.length > 3 && cpf.length <= 6) {
+                    cpf = cpf.replace(/(\d{3})(\d+)/, '$1.$2');
+                } else if (cpf.length > 6 && cpf.length <= 9) {
+                    cpf = cpf.replace(/(\d{3})(\d{3})(\d+)/, '$1.$2.$3');
+                } else if (cpf.length > 9) {
+                    cpf = cpf.replace(/(\d{3})(\d{3})(\d{3})(\d+)/, '$1.$2.$3-$4');
+                }
+                $(this).val(cpf);
+            });
+
+            // Formatação do CEP
+            $('#Cep').on('input', function() {
+                let cep = $(this).val().replace(/\D/g, '');
+                if (cep.length > 5) {
+                    cep = cep.replace(/(\d{5})(\d+)/, '$1-$2');
+                }
+                $(this).val(cep);
+            });
+
+            // Formatação do telefone
+            $('#TelefoneNumero').on('input', function() {
+                let tel = $(this).val().replace(/\D/g, '');
+                if (tel.length > 4) {
+                    tel = tel.replace(/(\d{4})(\d+)/, '$1-$2');
+                }
+                $(this).val(tel);
+            });
+
+            // Formatação do celular
+            $('#CelularNumero').on('input', function() {
+                let cel = $(this).val().replace(/\D/g, '');
+                if (cel.length > 5) {
+                    cel = cel.replace(/(\d{5})(\d+)/, '$1-$2');
+                }
+                $(this).val(cel);
+            });
+
+            // Validação de idade mínima (18 anos)
+            $('#DataNascimento').on('change', function() {
+                const nascimento = new Date($(this).val());
+                const hoje = new Date();
+                const idade = hoje.getFullYear() - nascimento.getFullYear();
+                
+                if (idade < 18) {
+                    alert('Cliente deve ter pelo menos 18 anos de idade.');
+                    $(this).val('');
+                }
+            });
+
+            // Foco no primeiro campo
+            $('#Cpf').focus();
+        });
+    </script>
+}
+

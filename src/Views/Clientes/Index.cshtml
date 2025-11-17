@@ -1,0 +1,266 @@
+@model IEnumerable<Pharma.Models.Cliente>
+
+@{
+    ViewData["Title"] = "Gerenciar Clientes";
+}
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-md-12">
+            <!-- Cabeçalho -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="h3 text-dark">Clientes Cadastrados</h1>
+                    <p class="text-muted mb-0">Gerencie os clientes da farmácia</p>
+                </div>
+                <a asp-action="Create" class="btn btn-primary">
+                    Cadastrar Cliente
+                </a>
+            </div>
+
+            <!-- Card da Tabela -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <h5 class="card-title mb-0">Lista de Clientes</h5>
+                        </div>
+                        <div class="col-md-6 text-end">
+                            <span class="badge bg-primary">
+                                @Model.Count() Cliente(s)
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card-body p-0">
+                    @if (!Model.Any())
+                    {
+                        <!-- Estado Vazio -->
+                        <div class="text-center py-5">
+                            <h5 class="text-muted">Nenhum cliente cadastrado</h5>
+                            <p class="text-muted mb-4">Comece cadastrando o primeiro cliente</p>
+                            <a asp-action="Create" class="btn btn-primary">
+                                Cadastrar Primeiro Cliente
+                            </a>
+                        </div>
+                    }
+                    else
+                    {
+                        <!-- Tabela Simplificada -->
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th width="5%">
+                                            ID
+                                        </th>
+                                        <th width="15%">
+                                            CPF
+                                        </th>
+                                        <th width="20%">
+                                            E-mail
+                                        </th>
+                                        <th width="10%">
+                                            Gênero
+                                        </th>
+                                        <th width="15%">
+                                            Contato
+                                        </th>
+                                        <th width="10%">
+                                            Idade
+                                        </th>
+                                        <th width="15%">
+                                            Cidade/UF
+                                        </th>
+                                        <th width="10%">
+                                            Usuário
+                                        </th>
+                                        <th width="10%" class="text-center">
+                                            Ações
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <span class="badge bg-secondary">#@item.Id</span>
+                                            </td>
+                                            <td>
+                                                <strong>@Html.DisplayFor(modelItem => item.Cpf)</strong>
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.Email)
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-info text-dark">
+                                                    @Html.DisplayFor(modelItem => item.Genero)
+                                                </span>
+                                            </td>
+                                            <td>
+                                                @if (item.CelularDDD > 0 && item.CelularNumero > 0)
+                                                {
+                                                    <small>
+                                                        (@item.CelularDDD) @item.CelularNumero
+                                                    </small>
+                                                }
+                                                else if (item.TelefoneDDD > 0 && item.TelefoneNumero > 0)
+                                                {
+                                                    <small>
+                                                        (@item.TelefoneDDD) @item.TelefoneNumero
+                                                    </small>
+                                                }
+                                                else
+                                                {
+                                                    <small class="text-muted">Sem contato</small>
+                                                }
+                                            </td>
+                                            <td>
+                                                @{
+                                                    var idade = DateTime.Now.Year - item.DataNascimento.Year;
+                                                    if (DateTime.Now < item.DataNascimento.AddYears(idade)) { idade--; }
+                                                    <span class="badge bg-success">@idade anos</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                <small>
+                                                    @item.Cidade/@item.Estado
+                                                </small>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-primary">
+                                                    @item.Usuarios?.AcessoUsuario
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <div class="btn-group btn-group-sm" role="group">
+                                                    <a asp-action="Details" asp-route-id="@item.Id" 
+                                                       class="btn btn-outline-info" 
+                                                       title="Ver detalhes">
+                                                        Detalhes
+                                                    </a>
+                                                    <a asp-action="Edit" asp-route-id="@item.Id" 
+                                                       class="btn btn-outline-warning" 
+                                                       title="Editar cliente">
+                                                        Editar
+                                                    </a>
+                                                    <a asp-action="Delete" asp-route-id="@item.Id" 
+                                                       class="btn btn-outline-danger" 
+                                                       title="Excluir cliente">
+                                                        Excluir
+                                                    </a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+                
+                <!-- Footer com Estatísticas -->
+                @if (Model.Any())
+                {
+                    <div class="card-footer bg-light">
+                        <div class="row text-center">
+                            <div class="col-md-3">
+                                <small class="text-muted">
+                                    Total: <strong>@Model.Count()</strong>
+                                </small>
+                            </div>
+                            <div class="col-md-3">
+                                <small class="text-muted">
+                                    Feminino: <strong>@Model.Count(c => c.Genero == Pharma.Models.Genero.Feminino)</strong>
+                                </small>
+                            </div>
+                            <div class="col-md-3">
+                                <small class="text-muted">
+                                    Masculino: <strong>@Model.Count(c => c.Genero == Pharma.Models.Genero.Masculino)</strong>
+                                </small>
+                            </div>
+                            <div class="col-md-3">
+                                <small class="text-muted">
+                                    Atualizado: @DateTime.Now.ToString("HH:mm")
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <!-- Quick Actions -->
+            @if (Model.Any())
+            {
+                <div class="row mt-4">
+                    <div class="col-md-4 mb-3">
+                        <div class="card bg-primary text-white">
+                            <div class="card-body text-center p-4">
+                                <h5 class="card-title">Novo Cliente</h5>
+                                <p class="card-text small">Cadastre um novo cliente no sistema</p>
+                                <a asp-action="Create" class="btn btn-light btn-sm">
+                                    Cadastrar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card bg-success text-white">
+                            <div class="card-body text-center p-4">
+                                <h5 class="card-title">Exportar</h5>
+                                <p class="card-text small">Exporte a lista para Excel ou PDF</p>
+                                <button class="btn btn-light btn-sm" onclick="exportarClientes()">
+                                    Exportar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card bg-info text-white">
+                            <div class="card-body text-center p-4">
+                                <h5 class="card-title">Relatórios</h5>
+                                <p class="card-text small">Relatórios de clientes</p>
+                                <button class="btn btn-light btn-sm" onclick="verRelatorios()">
+                                    Ver Relatórios
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Função de exportação
+            window.exportarClientes = function() {
+                // Simular exportação
+                const timer = 1500;
+                
+                // Feedback visual
+                const btn = event.target;
+                const originalText = btn.innerHTML;
+                btn.innerHTML = 'Exportando...';
+                btn.disabled = true;
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                    
+                    // Simular download
+                    alert('Exportação concluída! A lista de clientes foi preparada para download.');
+                }, timer);
+            };
+
+            // Função de relatórios
+            window.verRelatorios = function() {
+                alert('Módulo de relatórios será implementado em breve!');
+            };
+        });
+    </script>
+}

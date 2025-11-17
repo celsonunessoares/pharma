@@ -1,0 +1,190 @@
+@model Pharma.Models.Fornecedor
+
+@{
+    ViewData["Title"] = "Excluir Fornecedor";
+}
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <!-- Cabeçalho -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="h3 text-danger">Excluir Fornecedor</h1>
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    Voltar para Lista
+                </a>
+            </div>
+
+            <!-- Alert de Confirmação -->
+            <div class="alert alert-warning" role="alert">
+                <h5 class="alert-heading">Atenção!</h5>
+                <p class="mb-0">Esta ação não pode ser desfeita. O fornecedor será permanentemente excluído do sistema.</p>
+            </div>
+
+            <!-- Card de Informações -->
+            <div class="card border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="card-title mb-0">Informações do Fornecedor</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <!-- Dados Empresariais -->
+                        <div class="col-md-6">
+                            <h6 class="text-primary mb-3 border-bottom pb-2">Dados Empresariais</h6>
+                            
+                            <dl class="row">
+                                <dt class="col-sm-4">ID:</dt>
+                                <dd class="col-sm-8">
+                                    <span class="badge bg-secondary">#@Model.Id</span>
+                                </dd>
+
+                                <dt class="col-sm-4">Razão Social:</dt>
+                                <dd class="col-sm-8 fw-bold">@Html.DisplayFor(model => model.RazaoSocial)</dd>
+
+                                <dt class="col-sm-4">CNPJ:</dt>
+                                <dd class="col-sm-8">@Html.DisplayFor(model => model.Cnpj)</dd>
+
+                                <dt class="col-sm-4">E-mail:</dt>
+                                <dd class="col-sm-8">@Html.DisplayFor(model => model.Email)</dd>
+                            </dl>
+                        </div>
+
+                        <!-- Contato -->
+                        <div class="col-md-6">
+                            <h6 class="text-primary mb-3 border-bottom pb-2">Contato</h6>
+                            
+                            <dl class="row">
+                                @if (Model.TelefoneDDD > 0 && Model.TelefoneNumero > 0)
+                                {
+                                    <dt class="col-sm-4">Telefone:</dt>
+                                    <dd class="col-sm-8">(@Model.TelefoneDDD) @Model.TelefoneNumero</dd>
+                                }
+
+                                <dt class="col-sm-4">Usuário Resp.:</dt>
+                                <dd class="col-sm-8">
+                                    <span class="badge bg-primary">@Model.Usuario?.AcessoUsuario</span>
+                                </dd>
+                            </dl>
+                        </div>
+                    </div>
+
+                    <!-- Endereço -->
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <h6 class="text-primary mb-3 border-bottom pb-2">Endereço</h6>
+                        </div>
+                        
+                        <div class="col-md-12">
+                            <dl class="row">
+                                <dt class="col-sm-2">CEP:</dt>
+                                <dd class="col-sm-4">@Html.DisplayFor(model => model.Cep)</dd>
+
+                                <dt class="col-sm-2">Logradouro:</dt>
+                                <dd class="col-sm-8">@Html.DisplayFor(model => model.Logadouro)</dd>
+
+                                <dt class="col-sm-2">Número:</dt>
+                                <dd class="col-sm-4">@Html.DisplayFor(model => model.Numero)</dd>
+
+                                <dt class="col-sm-2">Complemento:</dt>
+                                <dd class="col-sm-4">@(string.IsNullOrEmpty(Model.Complemento) ? "Nenhum" : Model.Complemento)</dd>
+
+                                <dt class="col-sm-2">Bairro:</dt>
+                                <dd class="col-sm-4">@Html.DisplayFor(model => model.Bairro)</dd>
+
+                                <dt class="col-sm-2">Cidade:</dt>
+                                <dd class="col-sm-4">@Html.DisplayFor(model => model.Cidade)</dd>
+
+                                <dt class="col-sm-2">Estado:</dt>
+                                <dd class="col-sm-4">
+                                    <span class="badge bg-secondary">@Html.DisplayFor(model => model.Estado)</span>
+                                </dd>
+                            </dl>
+                        </div>
+                    </div>
+
+                    <!-- Endereço Completo (Resumo) -->
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <div class="alert alert-light">
+                                <strong>Endereço completo:</strong><br>
+                                @Model.Logadouro, @Model.Numero
+                                @if (!string.IsNullOrEmpty(Model.Complemento))
+                                {
+                                    <span>- @Model.Complemento</span>
+                                }
+                                <br>
+                                @Model.Bairro - @Model.Cidade/@Model.Estado - CEP: @Model.Cep
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Verificação de Dependências -->
+            @if (ViewBag.TemProdutos != null && (bool)ViewBag.TemProdutos)
+            {
+                <div class="alert alert-danger mt-3" role="alert">
+                    <h6 class="alert-heading">Não é possível excluir!</h6>
+                    <p class="mb-0">Este fornecedor possui produtos vinculados. Transfira os produtos para outro fornecedor antes de excluir.</p>
+                </div>
+            }
+
+            <!-- Formulário de Exclusão -->
+            <div class="card mt-4">
+                <div class="card-body">
+                    <form asp-action="Delete" id="deleteForm">
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-muted mb-0">Confirmar exclusão?</h6>
+                                <small class="text-muted">Esta ação é irreversível</small>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <a asp-action="Index" class="btn btn-outline-secondary">
+                                    Cancelar
+                                </a>
+                                <button type="submit" class="btn btn-danger" 
+                                        @if (ViewBag.TemProdutos != null && (bool)ViewBag.TemProdutos) { <text>disabled</text> }>
+                                    Excluir Fornecedor
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Aviso Importante -->
+            <div class="alert alert-info mt-3">
+                <h6 class="alert-heading">Importante</h6>
+                <p class="mb-0">
+                    Após a exclusão, todos os dados deste fornecedor serão removidos permanentemente do sistema.
+                    @if (ViewBag.TemProdutos != null && (bool)ViewBag.TemProdutos)
+                    {
+                        <br><strong>Produtos vinculados serão afetados.</strong>
+                    }
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Confirmação adicional antes de excluir
+            $('#deleteForm').on('submit', function (e) {
+                e.preventDefault();
+
+                if (confirm('Tem certeza que deseja excluir o fornecedor "@Model.RazaoSocial"? Esta ação não pode ser desfeita!')) {
+                    // Mostrar loading
+                    $('button[type="submit"]').prop('disabled', true)
+                        .text('Excluindo...');
+
+                    // Submit do formulário
+                    this.submit();
+                }
+            });
+        });
+    </script>
+}

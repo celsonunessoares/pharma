@@ -1,0 +1,181 @@
+@model Pharma.Models.Fornecedor
+
+@{
+    ViewData["Title"] = "Detalhes do Fornecedor";
+}
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <!-- Cabeçalho -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="h3 text-primary">Detalhes do Fornecedor</h1>
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    Voltar para Lista
+                </a>
+            </div>
+
+            <!-- Card de Informações -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="card-title mb-0">Informações do Fornecedor</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <!-- Dados Empresariais -->
+                        <div class="col-md-6">
+                            <h6 class="text-primary mb-3 border-bottom pb-2">Dados Empresariais</h6>
+                            
+                            <dl class="row">
+                                <dt class="col-sm-4">ID:</dt>
+                                <dd class="col-sm-8">
+                                    <span class="badge bg-secondary">#@Model.Id</span>
+                                </dd>
+
+                                <dt class="col-sm-4">Razão Social:</dt>
+                                <dd class="col-sm-8 fw-bold text-dark">@Html.DisplayFor(model => model.RazaoSocial)</dd>
+
+                                <dt class="col-sm-4">CNPJ:</dt>
+                                <dd class="col-sm-8">@Html.DisplayFor(model => model.Cnpj)</dd>
+
+                                <dt class="col-sm-4">E-mail:</dt>
+                                <dd class="col-sm-8">@Html.DisplayFor(model => model.Email)</dd>
+                            </dl>
+                        </div>
+
+                        <!-- Contato -->
+                        <div class="col-md-6">
+                            <h6 class="text-primary mb-3 border-bottom pb-2">Contato</h6>
+                            
+                            <dl class="row">
+                                @if (Model.TelefoneDDD > 0 && Model.TelefoneNumero > 0)
+                                {
+                                    <dt class="col-sm-4">Telefone:</dt>
+                                    <dd class="col-sm-8">(@Model.TelefoneDDD) @Model.TelefoneNumero</dd>
+                                }
+
+                                <dt class="col-sm-4">Usuário Responsável:</dt>
+                                <dd class="col-sm-8">
+                                    <span class="badge bg-info text-dark">@Model.Usuario?.AcessoUsuario</span>
+                                </dd>
+
+                                <!-- Data de Cadastro (Sugestão) -->
+                                @if (ViewBag.DataCadastro != null)
+                                {
+                                    <dt class="col-sm-4">Cadastrado em:</dt>
+                                    <dd class="col-sm-8">
+                                        <small class="text-muted">@ViewBag.DataCadastro</small>
+                                    </dd>
+                                }
+                            </dl>
+                        </div>
+                    </div>
+
+                    <!-- Endereço -->
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <h6 class="text-primary mb-3 border-bottom pb-2">Endereço</h6>
+                        </div>
+                        
+                        <div class="col-md-12">
+                            <dl class="row">
+                                <dt class="col-sm-2">CEP:</dt>
+                                <dd class="col-sm-4">@Html.DisplayFor(model => model.Cep)</dd>
+
+                                <dt class="col-sm-2">Logradouro:</dt>
+                                <dd class="col-sm-8">@Html.DisplayFor(model => model.Logadouro)</dd>
+
+                                <dt class="col-sm-2">Número:</dt>
+                                <dd class="col-sm-4">@Html.DisplayFor(model => model.Numero)</dd>
+
+                                <dt class="col-sm-2">Complemento:</dt>
+                                <dd class="col-sm-4">@(string.IsNullOrEmpty(Model.Complemento) ? "Nenhum" : Model.Complemento)</dd>
+
+                                <dt class="col-sm-2">Bairro:</dt>
+                                <dd class="col-sm-4">@Html.DisplayFor(model => model.Bairro)</dd>
+
+                                <dt class="col-sm-2">Cidade:</dt>
+                                <dd class="col-sm-4">@Html.DisplayFor(model => model.Cidade)</dd>
+
+                                <dt class="col-sm-2">Estado:</dt>
+                                <dd class="col-sm-4">
+                                    <span class="badge bg-secondary">@Html.DisplayFor(model => model.Estado)</span>
+                                </dd>
+                            </dl>
+                        </div>
+                    </div>
+
+                    <!-- Endereço Completo (Resumo) -->
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <div class="alert alert-light">
+                                <strong>Endereço completo:</strong><br>
+                                @Model.Logadouro, @Model.Numero
+                                @if (!string.IsNullOrEmpty(Model.Complemento))
+                                {
+                                    <span>- @Model.Complemento</span>
+                                }
+                                <br>
+                                @Model.Bairro - @Model.Cidade/@Model.Estado - CEP: @Model.Cep
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Estatísticas (Opcional) -->
+            @if (ViewBag.TotalProdutos != null)
+            {
+                <div class="row mt-4">
+                    <div class="col-md-4">
+                        <div class="card bg-light">
+                            <div class="card-body text-center">
+                                <h3 class="text-primary mb-1">@ViewBag.TotalProdutos</h3>
+                                <p class="text-muted mb-0">Produtos Fornecidos</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card bg-light">
+                            <div class="card-body text-center">
+                                <h3 class="text-primary mb-1">@ViewBag.UltimaEntrega</h3>
+                                <p class="text-muted mb-0">Última Entrega</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card bg-light">
+                            <div class="card-body text-center">
+                                <h3 class="text-primary mb-1">@ViewBag.StatusFornecedor</h3>
+                                <p class="text-muted mb-0">Status</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <!-- Ações -->
+            <div class="card mt-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-0">Gerenciar Fornecedor</h6>
+                            <small class="text-muted">Ações disponíveis para este fornecedor</small>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                Ver Todos
+                            </a>
+                            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                                Editar
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
+                                Excluir
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

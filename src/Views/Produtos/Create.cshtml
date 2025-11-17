@@ -1,0 +1,168 @@
+@model Pharma.Models.Produto
+
+@{
+    ViewData["Title"] = "Cadastrar Produto";
+}
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <!-- Cabeçalho -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="h3 text-primary">Cadastrar Produto</h1>
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    Voltar para Lista
+                </a>
+            </div>
+
+            <!-- Card do Formulário -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="card-title mb-0">Informações do Produto</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                        <div class="row">
+                            <!-- Informações Básicas -->
+                            <div class="col-md-6">
+                                <h6 class="text-primary mb-3 border-bottom pb-2">Informações Básicas</h6>
+                                
+                                <div class="form-group mb-3">
+                                    <label asp-for="NomeProduto" class="form-label fw-semibold">Nome do Produto</label>
+                                    <input asp-for="NomeProduto" class="form-control" placeholder="Digite o nome do produto" />
+                                    <span asp-validation-for="NomeProduto" class="text-danger small"></span>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <label asp-for="Descricao" class="form-label fw-semibold">Descrição</label>
+                                    <textarea asp-for="Descricao" class="form-control" placeholder="Descrição detalhada do produto" rows="3"></textarea>
+                                    <span asp-validation-for="Descricao" class="text-danger small"></span>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <label asp-for="DataCadastro" class="form-label fw-semibold">Data de Cadastro</label>
+                                    <input asp-for="DataCadastro" class="form-control" type="date" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+                                    <span asp-validation-for="DataCadastro" class="text-danger small"></span>
+                                    <div class="form-text">Data de entrada do produto no sistema</div>
+                                </div>
+                            </div>
+
+                            <!-- Categorização -->
+                            <div class="col-md-6">
+                                <h6 class="text-primary mb-3 border-bottom pb-2">Categorização</h6>
+                                
+                                <div class="form-group mb-3">
+                                    <label asp-for="CategoriaId" class="form-label fw-semibold">Categoria</label>
+                                    <select asp-for="CategoriaId" class="form-select" asp-items="ViewBag.CategoriaId">
+                                        <option value="">Selecione uma categoria</option>
+                                    </select>
+                                    <span asp-validation-for="CategoriaId" class="text-danger small"></span>
+                                    <div class="form-text">Categoria do produto (ex: Medicamentos, Higiene, etc.)</div>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <label asp-for="LocalizacaoId" class="form-label fw-semibold">Localização</label>
+                                    <select asp-for="LocalizacaoId" class="form-select" asp-items="ViewBag.LocalizacaoId">
+                                        <option value="">Selecione uma localização</option>
+                                    </select>
+                                    <span asp-validation-for="LocalizacaoId" class="text-danger small"></span>
+                                    <div class="form-text">Localização física do produto no estoque</div>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <label asp-for="UsuarioId" class="form-label fw-semibold">Usuário Responsável</label>
+                                    <select asp-for="UsuarioId" class="form-select" asp-items="ViewBag.UsuarioId">
+                                        <option value="">Selecione o usuário</option>
+                                    </select>
+                                    <span asp-validation-for="UsuarioId" class="text-danger small"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Informações Adicionais (Sugestão para expandir o model) -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <h6 class="text-primary mb-3 border-bottom pb-2">Informações Adicionais</h6>
+                                <div class="alert alert-info">
+                                    <small>
+                                        <strong>Dica:</strong> Considere adicionar campos como preço, quantidade em estoque, 
+                                        código de barras, data de validade e fornecedor para um controle mais completo.
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Botões de Ação -->
+                        <div class="d-flex justify-content-between align-items-center border-top pt-4 mt-4">
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                Cancelar
+                            </a>
+                            <div class="d-flex gap-2">
+                                <button type="reset" class="btn btn-outline-warning">
+                                    Limpar
+                                </button>
+                                <button type="submit" class="btn btn-primary">
+                                    Cadastrar Produto
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        $(document).ready(function() {
+            // Foco no primeiro campo
+            $('#NomeProduto').focus();
+
+            // Validação em tempo real
+            $('#NomeProduto').on('input', function() {
+                var nome = $(this).val().trim();
+                if (nome.length > 0) {
+                    $(this).removeClass('is-invalid').addClass('is-valid');
+                } else {
+                    $(this).removeClass('is-valid').addClass('is-invalid');
+                }
+            });
+
+            // Detectar alterações no formulário
+            let formOriginal = $('form').serialize();
+            
+            $('form').on('submit', function(e) {
+                let formAtual = $(this).serialize();
+                
+                if (formOriginal === formAtual) {
+                    e.preventDefault();
+                    alert('Nenhuma alteração foi feita nos dados.');
+                    return;
+                }
+
+                // Loading state
+                $('button[type="submit"]').prop('disabled', true)
+                    .html('Cadastrando...');
+            });
+
+            // Confirmação para limpar
+            $('button[type="reset"]').on('click', function() {
+                return confirm('Tem certeza que deseja limpar todos os campos?');
+            });
+
+            // Auto-completar data atual se campo estiver vazio
+            $('#DataCadastro').on('focus', function() {
+                if (!$(this).val()) {
+                    $(this).val('@DateTime.Now.ToString("yyyy-MM-dd")');
+                }
+            });
+        });
+    </script>
+}

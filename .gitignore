@@ -1,0 +1,15 @@
+# pastas para ignorar
+# geralmente de build
+**/.vs/
+**/.vscode/
+node_modules/
+bin/
+obj/
+Migrations/
+Data/
+Data.db
+Data.db-shm
+Data.db-wal
+
+# ENV variables, caso chegue a utilizar
+.env

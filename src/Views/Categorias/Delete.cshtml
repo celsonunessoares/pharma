@@ -1,0 +1,114 @@
+@model Pharma.Models.Categoria
+
+@{
+    ViewData["Title"] = "Excluir Categoria";
+}
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <!-- Cabeçalho -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="h3 text-danger">
+                    Excluir Categoria
+                </h1>
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    Voltar para Lista
+                </a>
+            </div>
+
+            <!-- Alert de Confirmação -->
+            <div class="alert alert-warning" role="alert">
+                <h5 class="alert-heading">
+                    Atenção!
+                </h5>
+                <p class="mb-0">Esta ação não pode ser desfeita. A categoria será permanentemente excluída do sistema.</p>
+            </div>
+
+            <!-- Card de Informações -->
+            <div class="card border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="card-title mb-0">
+                        Informações da Categoria
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <!-- Nome da Categoria -->
+                        <dt class="col-sm-3">
+                            Nome:
+                        </dt>
+                        <dd class="col-sm-9 fw-bold">
+                            @Html.DisplayFor(model => model.Nome)
+                        </dd>
+
+                        <!-- Usuário Responsável -->
+                        <dt class="col-sm-3">
+                            Usuário:
+                        </dt>
+                        <dd class="col-sm-9">
+                            @Html.DisplayFor(model => model.Usuarios.AcessoUsuario)
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+
+            <!-- Verificação de Dependências -->
+            @if (ViewBag.TemProdutos != null && (bool)ViewBag.TemProdutos)
+            {
+                <div class="alert alert-danger mt-3" role="alert">
+                    <h6 class="alert-heading">
+                        Não é possível excluir!
+                    </h6>
+                    <p class="mb-0">Esta categoria possui produtos vinculados. Remova os produtos antes de excluir a categoria.</p>
+                </div>
+            }
+
+            <!-- Formulário de Exclusão -->
+            <div class="card mt-4">
+                <div class="card-body">
+                    <form asp-action="Delete" id="deleteForm">
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-muted mb-0">Confirmar exclusão?</h6>
+                                <small class="text-muted">Esta ação é irreversível</small>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <a asp-action="Index" class="btn btn-outline-secondary">
+                                    Cancelar
+                                </a>
+                                <button type="submit" class="btn btn-danger" 
+                                        @if (ViewBag.TemProdutos != null && (bool)ViewBag.TemProdutos) { <text>disabled</text> }>
+                                    Excluir Categoria
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Confirmação adicional antes de excluir
+            $('#deleteForm').on('submit', function (e) {
+                e.preventDefault();
+
+                // Confirmação simples com confirm() nativo
+                if (confirm('Tem certeza que deseja excluir a categoria "@Model.Nome"? Esta ação não pode ser desfeita!')) {
+                    // Mostrar loading
+                    $('button[type="submit"]').prop('disabled', true)
+                        .text('Excluindo...');
+
+                    // Submit do formulário
+                    this.submit();
+                }
+            });
+        });
+    </script>
+}

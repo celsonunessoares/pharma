@@ -1,0 +1,99 @@
+@model Pharma.Models.Cliente
+
+@{
+    ViewData["Title"] = "Detalhes do Cliente";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="h3">Detalhes do Cliente</h1>
+                <a asp-action="Index" class="btn btn-outline-secondary btn-sm">
+                    Voltar
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="card-header bg-light">
+                    <h5 class="card-title mb-0">Informações do Cliente</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <dl class="row">
+                                <dt class="col-sm-4">ID:</dt>
+                                <dd class="col-sm-8">
+                                    <span class="badge bg-secondary">#@Model.Id</span>
+                                </dd>
+
+                                <dt class="col-sm-4">CPF:</dt>
+                                <dd class="col-sm-8 fw-bold">@Html.DisplayFor(model => model.Cpf)</dd>
+
+                                <dt class="col-sm-4">E-mail:</dt>
+                                <dd class="col-sm-8">@Html.DisplayFor(model => model.Email)</dd>
+
+                                <dt class="col-sm-4">Gênero:</dt>
+                                <dd class="col-sm-8">
+                                    <span class="badge bg-primary">@Html.DisplayFor(model => model.Genero)</span>
+                                </dd>
+
+                                <dt class="col-sm-4">Data Nasc.:</dt>
+                                <dd class="col-sm-8">@Model.DataNascimento.ToString("dd/MM/yyyy")</dd>
+
+                                <dt class="col-sm-4">Idade:</dt>
+                                <dd class="col-sm-8">
+                                    @{
+                                        var idade = DateTime.Now.Year - Model.DataNascimento.Year;
+                                        if (DateTime.Now < Model.DataNascimento.AddYears(idade)) { idade--; }
+                                        <span class="badge bg-success">@idade anos</span>
+                                    }
+                                </dd>
+                            </dl>
+                        </div>
+                        <div class="col-md-6">
+                            <dl class="row">
+                                <dt class="col-sm-4">Telefone:</dt>
+                                <dd class="col-sm-8">(@Model.TelefoneDDD) @Model.TelefoneNumero</dd>
+
+                                <dt class="col-sm-4">Celular:</dt>
+                                <dd class="col-sm-8">(@Model.CelularDDD) @Model.CelularNumero</dd>
+
+                                <dt class="col-sm-4">Usuário:</dt>
+                                <dd class="col-sm-8">
+                                    <span class="badge bg-info text-dark">@Model.Usuarios?.AcessoUsuario</span>
+                                </dd>
+                            </dl>
+                        </div>
+                    </div>
+
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <strong>Endereço:</strong><br>
+                            @Model.Logadouro, @Model.Numero
+                            @if (!string.IsNullOrEmpty(Model.Complemento))
+                            {
+                                <span>- @Model.Complemento</span>
+                            }
+                            <br>
+                            @Model.Bairro - @Model.Cidade/@Model.Estado<br>
+                            CEP: @Model.Cep
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 mt-4">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">
+                    Editar
+                </a>
+                <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger">
+                    Excluir
+                </a>
+                <a asp-action="Index" class="btn btn-outline-secondary ms-auto">
+                    Voltar para Lista
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

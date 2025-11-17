@@ -1,0 +1,148 @@
+@model Pharma.Models.PedidoCliente
+
+@{
+    ViewData["Title"] = "Excluir Venda";
+}
+
+<div class="container mt-4">
+    <!-- Cabeçalho -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="text-danger">
+                <i class="bi bi-exclamation-triangle me-2"></i>Excluir Venda
+            </h1>
+            <p class="text-muted">Confirmação de exclusão permanente</p>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-2"></i>Voltar para Lista
+        </a>
+    </div>
+
+    <!-- Alert de Aviso -->
+    <div class="alert alert-warning">
+        <div class="d-flex">
+            <i class="bi bi-exclamation-circle-fill me-3 fs-4"></i>
+            <div>
+                <h5 class="alert-heading mb-2">Atenção! Esta ação não pode ser desfeita.</h5>
+                <p class="mb-0">Ao excluir esta venda, todos os registros associados serão permanentemente removidos do sistema.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Card de Detalhes -->
+    <div class="card mb-4">
+        <div class="card-header bg-light">
+            <h5 class="card-title mb-0">
+                <i class="bi bi-receipt me-2"></i>Detalhes da Venda
+            </h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-muted">Data da Venda</label>
+                        <p class="fs-6 mb-0">
+                            <i class="bi bi-calendar me-2 text-primary"></i>
+                            @Model.DataPedido.ToString("dd/MM/yyyy HH:mm")
+                        </p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-muted">Nota Fiscal</label>
+                        <p class="fs-6 mb-0">
+                            @if (!string.IsNullOrEmpty(Model.NotaFiscal))
+                            {
+                                <span class="badge bg-primary">@Model.NotaFiscal</span>
+                            }
+                            else
+                            {
+                                <span class="text-muted fst-italic">Não informada</span>
+                            }
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-muted">Valor Total</label>
+                        <p class="fs-4 fw-bold text-success mb-0">
+                            <i class="bi bi-currency-dollar me-2"></i>
+                            @Model.TotalPedido.ToString("C")
+                        </p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-muted">Cliente</label>
+                        <p class="fs-6 mb-0">
+                            <i class="bi bi-person me-2 text-info"></i>
+                            CPF: @Model.Clientes?.Cpf
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Formulário de Exclusão -->
+    <div class="card border-danger">
+        <div class="card-header bg-danger text-white">
+            <h5 class="card-title mb-0">
+                <i class="bi bi-trash me-2"></i>Confirmação de Exclusão
+            </h5>
+        </div>
+        <div class="card-body">
+            <form asp-action="Delete" id="deleteForm">
+                <input type="hidden" asp-for="Id" />
+                
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="confirmDelete" required>
+                            <label class="form-check-label fw-bold text-danger" for="confirmDelete">
+                                <i class="bi bi-check-circle me-2"></i>
+                                Confirmo que desejo excluir permanentemente esta venda
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="d-flex gap-2 justify-content-end">
+                            <a asp-action="Index" class="btn btn-lg btn-outline-secondary">
+                                <i class="bi bi-x-circle me-2"></i>Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-lg btn-danger" id="submitButton" disabled>
+                                <i class="bi bi-trash me-2"></i>Excluir
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const confirmCheckbox = document.getElementById('confirmDelete');
+            const submitButton = document.getElementById('submitButton');
+
+            // Habilitar/desabilitar botão de exclusão
+            confirmCheckbox.addEventListener('change', function() {
+                submitButton.disabled = !this.checked;
+            });
+
+            // Confirmação final antes do envio
+            document.getElementById('deleteForm').addEventListener('submit', function(e) {
+                if (!confirmCheckbox.checked) {
+                    e.preventDefault();
+                    alert('Por favor, marque a caixa de confirmação para continuar.');
+                    return;
+                }
+
+                if (!confirm('ATENÇÃO! Esta ação não pode ser desfeita. Tem certeza que deseja excluir esta venda?')) {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+}

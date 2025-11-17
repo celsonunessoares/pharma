@@ -1,0 +1,117 @@
+@model Pharma.Models.Categoria
+
+@{
+    ViewData["Title"] = "Detalhes da Categoria";
+}
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <!-- Cabeçalho -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="h3 text-primary">
+                    Detalhes da Categoria
+                </h1>
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    Voltar para Lista
+                </a>
+            </div>
+
+            <!-- Card de Informações -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="card-title mb-0">
+                        Informações da Categoria
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <!-- ID da Categoria -->
+                        <dt class="col-sm-3">
+                            ID:
+                        </dt>
+                        <dd class="col-sm-9">
+                            <span class="badge bg-secondary">#@Model.Id</span>
+                        </dd>
+
+                        <!-- Nome da Categoria -->
+                        <dt class="col-sm-3">
+                            Nome:
+                        </dt>
+                        <dd class="col-sm-9 fw-bold">
+                            @Html.DisplayFor(model => model.Nome)
+                        </dd>
+
+                        <!-- Usuário Responsável -->
+                        <dt class="col-sm-3">
+                            Usuário Responsável:
+                        </dt>
+                        <dd class="col-sm-9">
+                            @if (Model.Usuarios != null)
+                            {
+                                <span class="badge bg-info text-dark">
+                                    @Html.DisplayFor(model => model.Usuarios.AcessoUsuario)
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="text-muted">Não atribuído</span>
+                            }
+                        </dd>
+
+                        <!-- Contador de Produtos -->
+                        @if (ViewBag.QuantidadeProdutos != null)
+                        {
+                            <dt class="col-sm-3">
+                                Produtos Vinculados:
+                            </dt>
+                            <dd class="col-sm-9">
+                                <span class="badge @((ViewBag.QuantidadeProdutos > 0) ? "bg-success" : "bg-secondary")">
+                                    @ViewBag.QuantidadeProdutos produto(s)
+                                </span>
+                            </dd>
+                        }
+                    </dl>
+                </div>
+            </div>
+
+            <!-- Estatísticas Rápidas -->
+            @if (ViewBag.QuantidadeProdutos != null && (int)ViewBag.QuantidadeProdutos > 0)
+            {
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="card bg-light">
+                            <div class="card-body text-center">
+                                <h3 class="text-primary mb-1">@ViewBag.QuantidadeProdutos</h3>
+                                <p class="text-muted mb-0">Produtos nesta categoria</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <!-- Ações -->
+            <div class="card mt-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-0">Gerenciar Categoria</h6>
+                            <small class="text-muted">Ações disponíveis para esta categoria</small>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                Ver Todas
+                            </a>
+                            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                                Editar
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
+                                Excluir
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

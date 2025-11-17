@@ -1,0 +1,246 @@
+@model Pharma.Models.Produto
+
+@{
+    ViewData["Title"] = "Detalhes do Produto";
+}
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <!-- Cabeçalho -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="h3 text-primary">Detalhes do Produto</h1>
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    Voltar para Lista
+                </a>
+            </div>
+
+            <!-- Card de Informações -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="card-title mb-0">Informações do Produto</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <!-- Informações Básicas -->
+                        <div class="col-md-6">
+                            <h6 class="text-primary mb-3 border-bottom pb-2">Informações Básicas</h6>
+                            
+                            <dl class="row">
+                                <dt class="col-sm-4">ID:</dt>
+                                <dd class="col-sm-8">
+                                    <span class="badge bg-secondary">#@Model.Id</span>
+                                </dd>
+
+                                <dt class="col-sm-4">Nome:</dt>
+                                <dd class="col-sm-8 fw-bold text-dark">@Html.DisplayFor(model => model.NomeProduto)</dd>
+
+                                <dt class="col-sm-4">Descrição:</dt>
+                                <dd class="col-sm-8">
+                                    @if (string.IsNullOrEmpty(Model.Descricao))
+                                    {
+                                        <span class="text-muted">Nenhuma descrição informada</span>
+                                    }
+                                    else
+                                    {
+                                        @Html.DisplayFor(model => model.Descricao)
+                                    }
+                                </dd>
+
+                                <dt class="col-sm-4">Data Cadastro:</dt>
+                                <dd class="col-sm-8">@Model.DataCadastro.ToString("dd/MM/yyyy")</dd>
+
+                                <dt class="col-sm-4">Tempo no Sistema:</dt>
+                                <dd class="col-sm-8">
+                                    @{
+                                        var tempo = DateTime.Now - Model.DataCadastro;
+                                        var dias = tempo.Days;
+                                        <span class="badge bg-info text-dark">
+                                            @dias dia@(dias != 1 ? "s" : "")
+                                        </span>
+                                    }
+                                </dd>
+                            </dl>
+                        </div>
+
+                        <!-- Categorização -->
+                        <div class="col-md-6">
+                            <h6 class="text-primary mb-3 border-bottom pb-2">Categorização</h6>
+                            
+                            <dl class="row">
+                                <dt class="col-sm-4">Categoria:</dt>
+                                <dd class="col-sm-8">
+                                    <span class="badge bg-info text-dark">@Model.Categoria?.Nome</span>
+                                </dd>
+
+                                <dt class="col-sm-4">Localização:</dt>
+                                <dd class="col-sm-8">
+                                    <span class="badge bg-primary">@Model.Localizacao?.Nome</span>
+                                </dd>
+
+                                <dt class="col-sm-4">Usuário Responsável:</dt>
+                                <dd class="col-sm-8">
+                                    <span class="badge bg-secondary">@Model.Usuario?.AcessoUsuario</span>
+                                </dd>
+
+                                <!-- Status (Sugestão) -->
+                                @if (ViewBag.Status != null)
+                                {
+                                    <dt class="col-sm-4">Status:</dt>
+                                    <dd class="col-sm-8">
+                                        <span class="badge bg-success">Ativo</span>
+                                    </dd>
+                                }
+                            </dl>
+                        </div>
+                    </div>
+
+                    <!-- Informações Adicionais (se disponíveis) -->
+                    @if (ViewBag.Preco != null || ViewBag.QuantidadeEstoque != null || ViewBag.DataValidade != null)
+                    {
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <h6 class="text-primary mb-3 border-bottom pb-2">Informações de Estoque</h6>
+                            </div>
+                            
+                            <div class="col-md-12">
+                                <dl class="row">
+                                    @if (ViewBag.Preco != null)
+                                    {
+                                        <dt class="col-sm-3">Preço:</dt>
+                                        <dd class="col-sm-9">
+                                            <span class="fw-bold text-success">@ViewBag.Preco</span>
+                                        </dd>
+                                    }
+                                    
+                                    @if (ViewBag.QuantidadeEstoque != null)
+                                    {
+                                        <dt class="col-sm-3">Estoque:</dt>
+                                        <dd class="col-sm-9">
+                                            <span class="badge @((ViewBag.QuantidadeEstoque > 0) ? "bg-success" : "bg-warning")">
+                                                @ViewBag.QuantidadeEstoque unidade@(ViewBag.QuantidadeEstoque != 1 ? "s" : "")
+                                            </span>
+                                        </dd>
+                                    }
+                                    
+                                    @if (ViewBag.DataValidade != null)
+                                    {
+                                        <dt class="col-sm-3">Validade:</dt>
+                                        <dd class="col-sm-9">
+                                            <span class="badge @((ViewBag.DataValidade != null && DateTime.Parse(ViewBag.DataValidade) < DateTime.Now.AddDays(30)) ? "bg-warning" : "bg-info")">
+                                                @ViewBag.DataValidade
+                                            </span>
+                                        </dd>
+                                    }
+                                    
+                                    @if (ViewBag.CodigoBarras != null)
+                                    {
+                                        <dt class="col-sm-3">Código Barras:</dt>
+                                        <dd class="col-sm-9">
+                                            <code>@ViewBag.CodigoBarras</code>
+                                        </dd>
+                                    }
+                                </dl>
+                            </div>
+                        </div>
+                    }
+
+                    <!-- Estatísticas (Opcional) -->
+                    @if (ViewBag.TotalVendas != null || ViewBag.UltimaVenda != null)
+                    {
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <h6 class="text-primary mb-3 border-bottom pb-2">Estatísticas</h6>
+                            </div>
+                            
+                            <div class="col-md-12">
+                                <dl class="row">
+                                    @if (ViewBag.TotalVendas != null)
+                                    {
+                                        <dt class="col-sm-3">Total de Vendas:</dt>
+                                        <dd class="col-sm-9">
+                                            <span class="badge bg-success">@ViewBag.TotalVendas</span>
+                                        </dd>
+                                    }
+                                    
+                                    @if (ViewBag.UltimaVenda != null)
+                                    {
+                                        <dt class="col-sm-3">Última Venda:</dt>
+                                        <dd class="col-sm-9">
+                                            <small class="text-muted">@ViewBag.UltimaVenda</small>
+                                        </dd>
+                                    }
+                                </dl>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Cards de Estatísticas Rápidas -->
+            @if (ViewBag.QuantidadeEstoque != null || ViewBag.Preco != null)
+            {
+                <div class="row mt-4">
+                    @if (ViewBag.QuantidadeEstoque != null)
+                    {
+                        <div class="col-md-4">
+                            <div class="card bg-light">
+                                <div class="card-body text-center">
+                                    <h3 class="text-primary mb-1">@ViewBag.QuantidadeEstoque</h3>
+                                    <p class="text-muted mb-0">Em Estoque</p>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    
+                    @if (ViewBag.Preco != null)
+                    {
+                        <div class="col-md-4">
+                            <div class="card bg-light">
+                                <div class="card-body text-center">
+                                    <h3 class="text-primary mb-1">@ViewBag.Preco</h3>
+                                    <p class="text-muted mb-0">Preço Unitário</p>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    
+                    @if (ViewBag.TotalVendas != null)
+                    {
+                        <div class="col-md-4">
+                            <div class="card bg-light">
+                                <div class="card-body text-center">
+                                    <h3 class="text-primary mb-1">@ViewBag.TotalVendas</h3>
+                                    <p class="text-muted mb-0">Vendas Realizadas</p>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+
+            <!-- Ações -->
+            <div class="card mt-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-0">Gerenciar Produto</h6>
+                            <small class="text-muted">Ações disponíveis para este produto</small>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                Ver Todos
+                            </a>
+                            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                                Editar
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
+                                Excluir
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

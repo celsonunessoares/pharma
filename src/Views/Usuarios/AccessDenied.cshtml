@@ -1,0 +1,84 @@
+@{
+    ViewData["Title"] = "Acesso Negado";
+}
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-md-6 text-center">
+            <!-- Ícone e Mensagem Principal -->
+            <div class="mb-4">
+                <div class="text-danger mb-3">
+                    <i class="fas fa-ban fa-5x"></i>
+                </div>
+                <h1 class="h2 text-danger mb-3">Acesso Negado</h1>
+                <p class="lead text-muted">Você não possui permissão para acessar esta página.</p>
+            </div>
+
+            <!-- Card com Informações Detalhadas -->
+            <div class="card border-danger mb-4">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-exclamation-triangle me-2"></i>Informações do Erro
+                    </h5>
+                </div>
+                <div class="card-body text-start">
+                    <p class="mb-3">Possíveis motivos para este erro:</p>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <i class="fas fa-times text-danger me-2"></i>
+                            Permissões insuficientes para o recurso
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-times text-danger me-2"></i>
+                            Perfil de usuário não autorizado
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-times text-danger me-2"></i>
+                            Acesso restrito a determinados usuários
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Ações Recomendadas -->
+            <div class="card border-warning mb-4">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-lightbulb me-2"></i>O que fazer agora?
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <a href="@Url.Action("Index", "Home")" class="btn btn-primary w-100">
+                                <i class="fas fa-home me-2"></i>Página Inicial
+                            </a>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <a href="javascript:history.back()" class="btn btn-outline-secondary w-100">
+                                <i class="fas fa-arrow-left me-2"></i>Voltar à Página Anterior
+                            </a>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <a href="@Url.Action("Login", "Account")" class="btn btn-outline-info w-100">
+                                <i class="fas fa-sign-in-alt me-2"></i>Fazer Login com Outro Usuário
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Informações de Contato -->
+            <div class="alert alert-info">
+                <h6 class="alert-heading">
+                    <i class="fas fa-info-circle me-2"></i>Precisa de ajuda?
+                </h6>
+                <p class="mb-0">
+                    Se você acredita que isto é um erro, entre em contato com o administrador do sistema.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

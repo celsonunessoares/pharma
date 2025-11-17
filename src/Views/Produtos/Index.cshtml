@@ -1,0 +1,289 @@
+@model IEnumerable<Pharma.Models.Produto>
+
+@{
+    ViewData["Title"] = "Gerenciar Produtos";
+    bool hasLocations = ViewBag.HasLocations;
+    string noLocations = ViewBag.EmptyLocations;
+}
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-md-12">
+            <!-- Cabeçalho -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="h3 text-dark">Produtos Cadastrados</h1>
+                    <p class="text-muted mb-0">Gerencie os produtos do estoque</p>
+                </div>
+                @if (hasLocations)
+                {
+                    <a asp-action="Create" class="btn btn-primary">
+                        Cadastrar Produto
+                    </a>
+                }
+            </div>
+
+            @if (!hasLocations)
+            {
+                <!-- Estado Sem Localizações -->
+                <div class="card shadow-sm">
+                    <div class="card-body text-center py-5">
+                        <div class="mb-4">
+                            <i class="fas fa-map-marker-alt fa-3x text-warning mb-3"></i>
+                            <h4 class="text-warning">Localizações Necessárias</h4>
+                        </div>
+                        <div class="alert alert-warning mx-auto" style="max-width: 500px;">
+                            <p class="mb-3">@noLocations</p>
+                            <p class="mb-0">Para cadastrar produtos, primeiro é necessário criar localizações no sistema.</p>
+                        </div>
+                        <a class="btn btn-primary mt-3" asp-controller="Localizacoes" asp-action="Create">
+                            <i class="fas fa-plus-circle me-2"></i>Cadastrar Primeira Localização
+                        </a>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <!-- Card da Tabela -->
+                <div class="card shadow-sm">
+                    <div class="card-header bg-light">
+                        <div class="row align-items-center">
+                            <div class="col-md-6">
+                                <h5 class="card-title mb-0">Lista de Produtos</h5>
+                            </div>
+                            <div class="col-md-6 text-end">
+                                <span class="badge bg-primary">
+                                    @Model.Count() Produto(s)
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-body p-0">
+                        @if (!Model.Any())
+                        {
+                            <!-- Estado Vazio -->
+                            <div class="text-center py-5">
+                                <i class="fas fa-pills fa-3x text-muted mb-3"></i>
+                                <h5 class="text-muted">Nenhum produto cadastrado</h5>
+                                <p class="text-muted mb-4">Comece cadastrando o primeiro produto</p>
+                                <a asp-action="Create" class="btn btn-primary">
+                                    Cadastrar Primeiro Produto
+                                </a>
+                            </div>
+                        }
+                        else
+                        {
+                            <!-- Tabela Simplificada -->
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th width="5%">
+                                                ID
+                                            </th>
+                                            <th width="20%">
+                                                Nome do Produto
+                                            </th>
+                                            <th width="15%">
+                                                Categoria
+                                            </th>
+                                            <th width="15%">
+                                                Localização
+                                            </th>
+                                            <th width="20%">
+                                                Descrição
+                                            </th>
+                                            <th width="10%">
+                                                Data Cadastro
+                                            </th>
+                                            <th width="10%">
+                                                Usuário
+                                            </th>
+                                            <th width="15%" class="text-center">
+                                                Ações
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item in Model)
+                                        {
+                                            <tr>
+                                                <td>
+                                                    <span class="badge bg-secondary">#@item.Id</span>
+                                                </td>
+                                                <td>
+                                                    <strong>@Html.DisplayFor(modelItem => item.NomeProduto)</strong>
+                                                </td>
+                                                <td>
+                                                    <span class="badge bg-info text-dark">
+                                                        @item.Categoria?.Nome
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    <span class="badge bg-primary">
+                                                        @item.Localizacao?.Nome
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    @if (string.IsNullOrEmpty(item.Descricao))
+                                                    {
+                                                        <span class="text-muted">Sem descrição</span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <small>@item.Descricao</small>
+                                                    }
+                                                </td>
+                                                <td>
+                                                    <small>@item.DataCadastro.ToString("dd/MM/yyyy")</small>
+                                                </td>
+                                                <td>
+                                                    <span class="badge bg-secondary">
+                                                        @item.Usuario?.AcessoUsuario
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    <div class="btn-group btn-group-sm" role="group">
+                                                        <a asp-action="Details" asp-route-id="@item.Id" 
+                                                           class="btn btn-outline-info" 
+                                                           title="Ver detalhes">
+                                                            Detalhes
+                                                        </a>
+                                                        <a asp-action="Edit" asp-route-id="@item.Id" 
+                                                           class="btn btn-outline-warning" 
+                                                           title="Editar produto">
+                                                            Editar
+                                                        </a>
+                                                        <a asp-action="Delete" asp-route-id="@item.Id" 
+                                                           class="btn btn-outline-danger" 
+                                                           title="Excluir produto">
+                                                            Excluir
+                                                        </a>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        }
+                    </div>
+                    
+                    <!-- Footer com Estatísticas -->
+                    @if (Model.Any())
+                    {
+                        <div class="card-footer bg-light">
+                            <div class="row text-center">
+                                <div class="col-md-3">
+                                    <small class="text-muted">
+                                        Total: <strong>@Model.Count()</strong>
+                                    </small>
+                                </div>
+                                <div class="col-md-3">
+                                    <small class="text-muted">
+                                        Categorias: <strong>@Model.Select(p => p.CategoriaId).Distinct().Count()</strong>
+                                    </small>
+                                </div>
+                                <div class="col-md-3">
+                                    <small class="text-muted">
+                                        Localizações: <strong>@Model.Select(p => p.LocalizacaoId).Distinct().Count()</strong>
+                                    </small>
+                                </div>
+                                <div class="col-md-3">
+                                    <small class="text-muted">
+                                        Atualizado: @DateTime.Now.ToString("HH:mm")
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <!-- Quick Actions -->
+                @if (Model.Any())
+                {
+                    <div class="row mt-4">
+                        <div class="col-md-4 mb-3">
+                            <div class="card bg-primary text-white">
+                                <div class="card-body text-center p-4">
+                                    <i class="fas fa-pills fa-2x mb-3"></i>
+                                    <h5 class="card-title">Novo Produto</h5>
+                                    <p class="card-text small">Cadastre um novo produto no sistema</p>
+                                    <a asp-action="Create" class="btn btn-light btn-sm">
+                                        Cadastrar
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card bg-success text-white">
+                                <div class="card-body text-center p-4">
+                                    <i class="fas fa-download fa-2x mb-3"></i>
+                                    <h5 class="card-title">Exportar</h5>
+                                    <p class="card-text small">Exporte a lista para Excel ou PDF</p>
+                                    <button class="btn btn-light btn-sm" onclick="exportarProdutos()">
+                                        Exportar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card bg-info text-white">
+                                <div class="card-body text-center p-4">
+                                    <i class="fas fa-chart-bar fa-2x mb-3"></i>
+                                    <h5 class="card-title">Relatórios</h5>
+                                    <p class="card-text small">Relatórios de produtos</p>
+                                    <button class="btn btn-light btn-sm" onclick="verRelatorios()">
+                                        Ver Relatórios
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Função de exportação
+            window.exportarProdutos = function() {
+                // Simular exportação
+                const timer = 1500;
+                
+                // Feedback visual
+                const btn = event.target;
+                const originalText = btn.innerHTML;
+                btn.innerHTML = 'Exportando...';
+                btn.disabled = true;
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                    
+                    // Simular download
+                    alert('Exportação concluída! A lista de produtos foi preparada para download.');
+                }, timer);
+            };
+
+            // Função de relatórios
+            window.verRelatorios = function() {
+                alert('Módulo de relatórios será implementado em breve!');
+            };
+
+            // Efeito hover nas linhas
+            $('tbody tr').hover(
+                function() {
+                    $(this).addClass('table-active');
+                },
+                function() {
+                    $(this).removeClass('table-active');
+                }
+            );
+        });
+    </script>
+}

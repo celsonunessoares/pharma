@@ -1,0 +1,108 @@
+@model Pharma.Models.Usuario
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="container-fluid">
+    <div class="row justify-content-center min-vh-80 align-items-center">
+        <div class="col-md-5 col-lg-4">
+            <!-- Card de Login -->
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-primary text-white text-center py-4">
+                    <h1 class="h3 mb-2">Acesse sua conta</h1>
+                    <p class="mb-0 opacity-75">Faça login no sistema da farmácia</p>
+                </div>
+                
+                <div class="card-body p-5">
+                    <!-- Mensagem de Erro -->
+                    @if (!string.IsNullOrEmpty(ViewBag.Message))
+                    {
+                        <div class="alert alert-danger d-flex align-items-center" role="alert">
+                            <i class="fas fa-exclamation-circle me-2"></i>
+                            <div>@ViewBag.Message</div>
+                        </div>
+                    }
+
+                    <form asp-action="Login">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                        
+                        <!-- Campo Usuário -->
+                        <div class="form-group mb-4">
+                            <label asp-for="AcessoUsuario" class="form-label fw-semibold">Usuário</label>
+                            <input asp-for="AcessoUsuario" class="form-control" placeholder="Digite seu usuário" />
+                            <span asp-validation-for="AcessoUsuario" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Campo Senha -->
+                        <div class="form-group mb-4">
+                            <label asp-for="Senha" class="form-label fw-semibold">Senha</label>
+                            <input asp-for="Senha" type="password" class="form-control" placeholder="Digite sua senha" />
+                            <span asp-validation-for="Senha" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Botão de Login -->
+                        <div class="form-group mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg w-100 py-2 fw-bold">
+                                Entrar no Sistema
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Link para Criar Conta -->
+                    <div class="text-center mt-4 pt-3 border-top">
+                        <p class="text-muted mb-2">Não possui uma conta?</p>
+                        <a asp-area="" asp-controller="Usuarios" asp-action="Create" class="btn btn-outline-primary w-100">
+                            Criar Nova Conta
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Informações Adicionais -->
+            <div class="text-center mt-4">
+                <p class="text-muted small">
+                    <i class="fas fa-shield-alt me-1"></i>
+                    Sistema seguro para gestão farmacêutica
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    
+    <script>
+        $(document).ready(function() {
+            // Validação em tempo real
+            $('#AcessoUsuario').on('input', function() {
+                var username = $(this).val().trim();
+                if (username.length > 0) {
+                    $(this).removeClass('is-invalid').addClass('is-valid');
+                } else {
+                    $(this).removeClass('is-valid').addClass('is-invalid');
+                }
+            });
+
+            $('#Senha').on('input', function() {
+                var password = $(this).val().trim();
+                if (password.length >= 1) {
+                    $(this).removeClass('is-invalid').addClass('is-valid');
+                } else {
+                    $(this).removeClass('is-valid').addClass('is-invalid');
+                }
+            });
+
+            // Foco no campo de usuário
+            $('#AcessoUsuario').focus();
+
+            // Loading state no submit
+            $('form').on('submit', function() {
+                $('button[type="submit"]').prop('disabled', true)
+                    .html('<i class="fas fa-spinner fa-spin me-2"></i>Entrando...');
+            });
+        });
+    </script>
+}
